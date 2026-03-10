@@ -1,16 +1,39 @@
-import type { StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 
 export type NavbarLinkReact = {
   link: string;
   label: string;
+  isExternal?: boolean;
 };
+
+export type Brand =
+  | 'Moncler'
+  | 'Gucci'
+  | 'Louis Vuitton'
+  | 'Philipp Plein'
+  | 'Versace'
+  | 'Off-White'
+  | 'Balenciaga'
+  | 'Prada'
+  | 'Burberry'
+  | 'Dior';
+
+export type Category = 'clothing' | 'shoes' | 'accessories' | 'vintage';
+
+export type Condition = 'new' | 'excellent' | 'good';
 
 export type Product = {
   id: string;
   name: string;
+  brand: Brand;
+  category: Category;
+  condition: Condition;
+  size: string;
   price: number;
-  image: string | StaticImageData;
+  originalPrice: number;
+  description: string;
+  color: string;
+  image: string;
 };
 
 export type Quantities = Record<string, number>;
@@ -24,7 +47,14 @@ export type OnchainStoreContextType = {
   setQuantities: (
     quantities: Quantities | ((prev: Quantities) => Quantities),
   ) => void;
-  products?: Product[];
+  products: Product[];
+  filteredProducts: Product[];
+  activeCategory: Category | 'all';
+  setActiveCategory: (category: Category | 'all') => void;
+  activeBrand: Brand | 'all';
+  setActiveBrand: (brand: Brand | 'all') => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
 };
 
 export type QuantityInputButtonReact = {
@@ -54,4 +84,9 @@ export type ChargeDetails = {
     amount: string;
     currency: string;
   };
+};
+
+export type ChatMessage = {
+  role: 'user' | 'assistant';
+  content: string;
 };

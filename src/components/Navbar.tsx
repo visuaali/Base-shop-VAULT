@@ -1,36 +1,25 @@
-import { cn, pressable } from '@coinbase/onchainkit/theme';
-import { useCallback, useState } from 'react';
-import {
-  GITHUB_LINK,
-  ONCHAINKIT_LINK,
-  TEMPLATE_LINK,
-  TWITTER_LINK,
-} from 'src/links';
-import { ExternalLinkSvg } from 'src/svg/ExternalLinkSvg';
-import { MenuSvg } from 'src/svg/MenuSvg';
-import OnchainKitShopSvg from 'src/svg/OnchainKitShopSvg';
-import type { NavbarLinkReact } from 'src/types';
+'use client';
 
-function NavbarLink({ link, label }: NavbarLinkReact) {
+import { useCallback, useState } from 'react';
+import Link from 'next/link';
+import { NAV_LINKS } from 'src/links';
+import {
+  ConnectWallet,
+  Wallet,
+  WalletDropdown,
+  WalletDropdownDisconnect,
+} from '@coinbase/onchainkit/wallet';
+import { Address, Avatar, Name, Identity } from '@coinbase/onchainkit/identity';
+
+function VaultLogo() {
   return (
-    <li
-      className={cn(
-        'flex cursor-pointer items-center justify-center gap-2 rounded p-1',
-        pressable.default,
-      )}
-    >
-      <a
-        href={link}
-        className="ock-text-foreground flex items-center text-xs"
-        target="_blank"
-        rel="noreferrer"
-      >
-        {label}
-        <span className="pl-1">
-          <ExternalLinkSvg />
+    <Link href="/" className="flex items-center gap-2">
+      <div className="flex items-center">
+        <span className="font-display text-xl font-bold tracking-[0.3em] text-vault-gold">
+          VAULT
         </span>
-      </a>
-    </li>
+      </div>
+    </Link>
   );
 }
 
@@ -42,39 +31,91 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="-mx-[50vw] fixed top-10 right-1/2 left-1/2 xs:h-11 w-screen border-gray-200 border-b bg-[white]">
-      <div className="mx-auto flex h-full max-w-5xl items-center px-4 py-2 lg:px-6">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <OnchainKitShopSvg />
-            <span className="ock-bg-alternate ock-text-foreground rounded-sm px-2 py-0.5 font-regular text-xs">
-              Template
-            </span>
-          </div>
-          <nav className="hidden md:block">
-            <ul className="flex space-x-6">
-              <NavbarLink link={TEMPLATE_LINK} label="FORK THIS TEMPLATE" />
-              <NavbarLink link={ONCHAINKIT_LINK} label="ONCHAINKIT" />
-              <NavbarLink link={TWITTER_LINK} label="X" />
-            </ul>
-          </nav>
+    <header className="fixed top-0 left-0 z-50 w-full border-vault-gray border-b bg-vault-black/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-8">
+        <VaultLogo />
+
+        <nav className="hidden items-center gap-8 md:flex">
+          <Link
+            href={NAV_LINKS.shop}
+            className="font-body text-xs font-medium tracking-[0.2em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+          >
+            Shop
+          </Link>
+          <Link
+            href={NAV_LINKS.stylist}
+            className="font-body text-xs font-medium tracking-[0.2em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+          >
+            AI Stylist
+          </Link>
+          <Link
+            href={NAV_LINKS.about}
+            className="font-body text-xs font-medium tracking-[0.2em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+          >
+            About
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <Wallet>
+            <ConnectWallet className="!bg-vault-gold !text-vault-black !font-body !text-xs !font-semibold !tracking-wider !rounded-none !px-5 !py-2 hover:!bg-vault-gold-light !transition-colors">
+              <Avatar className="h-5 w-5" />
+              <Name />
+            </ConnectWallet>
+            <WalletDropdown>
+              <Identity className="px-4 pt-3 pb-2" hasCopyAddressOnClick={true}>
+                <Avatar />
+                <Name />
+                <Address />
+              </Identity>
+              <WalletDropdownDisconnect />
+            </WalletDropdown>
+          </Wallet>
+
           <button
             type="button"
-            className={cn('md:hidden', pressable.default)}
+            className="flex flex-col gap-1.5 p-2 md:hidden"
             onClick={toggleMenu}
+            aria-label="Toggle menu"
           >
-            <MenuSvg />
+            <span
+              className={`block h-px w-5 bg-vault-cream transition-transform ${isMenuOpen ? 'translate-y-[4px] rotate-45' : ''}`}
+            />
+            <span
+              className={`block h-px w-5 bg-vault-cream transition-opacity ${isMenuOpen ? 'opacity-0' : ''}`}
+            />
+            <span
+              className={`block h-px w-5 bg-vault-cream transition-transform ${isMenuOpen ? '-translate-y-[4px] -rotate-45' : ''}`}
+            />
           </button>
         </div>
       </div>
+
       {isMenuOpen && (
-        <div className="bg-[white] md:hidden">
-          <ul className="flex flex-col items-start space-y-2 px-4 py-2">
-            <NavbarLink link={TEMPLATE_LINK} label="FORK THIS TEMPLATE" />
-            <NavbarLink link={ONCHAINKIT_LINK} label="ONCHAINKIT" />
-            <NavbarLink link={GITHUB_LINK} label="GITHUB" />
-            <NavbarLink link={TWITTER_LINK} label="X" />
-          </ul>
+        <div className="border-vault-gray border-t bg-vault-black md:hidden">
+          <nav className="flex flex-col px-4 py-4">
+            <Link
+              href={NAV_LINKS.shop}
+              className="py-3 font-body text-sm tracking-[0.15em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Shop
+            </Link>
+            <Link
+              href={NAV_LINKS.stylist}
+              className="py-3 font-body text-sm tracking-[0.15em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              AI Stylist
+            </Link>
+            <Link
+              href={NAV_LINKS.about}
+              className="py-3 font-body text-sm tracking-[0.15em] text-vault-cream/70 uppercase transition-colors hover:text-vault-gold"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              About
+            </Link>
+          </nav>
         </div>
       )}
     </header>

@@ -18,11 +18,13 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Onchain Commerce Template',
-  description: 'Built with OnchainKit',
+  title: 'VAULT — Luxury Resale',
+  description:
+    'Where rare pieces find new keepers. Authenticated luxury fashion, crypto-native commerce.',
   openGraph: {
-    title: 'Onchain Commerce Template',
-    description: 'Built with OnchainKit',
+    title: 'VAULT — Luxury Resale',
+    description:
+      'Where rare pieces find new keepers. Authenticated luxury fashion, crypto-native commerce.',
     images: [`${NEXT_PUBLIC_URL}/vibes/vibes-19.png`],
   },
 };
@@ -34,7 +36,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="flex items-center justify-center">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="bg-vault-black text-vault-white">
         <OnchainProviders>{children}</OnchainProviders>
       </body>
     </html>

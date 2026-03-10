@@ -1,29 +1,8 @@
-import { useCallback, useMemo } from 'react';
-import type {
-  Quantities,
-  QuantityInputButtonReact,
-  QuantityInputReact,
-} from 'src/types';
-import { useOnchainStoreContext } from './OnchainStoreProvider';
-import PlusSvg from 'src/svg/PlusSvg';
-import MinusSvg from 'src/svg/MinusSvg';
+'use client';
 
-function QuantityInputButton({
-  onClick,
-  svg,
-  label,
-}: QuantityInputButtonReact) {
-  return (
-    <button
-      className="flex h-8 w-8 items-center justify-center rounded border border-gray-200 p-0"
-      onClick={onClick}
-      type="button"
-    >
-      <span className="sr-only">{label}</span>
-      {svg}
-    </button>
-  );
-}
+import { useCallback, useMemo } from 'react';
+import type { Quantities, QuantityInputReact } from 'src/types';
+import { useOnchainStoreContext } from './OnchainStoreProvider';
 
 export default function QuantityInput({ productId }: QuantityInputReact) {
   const { quantities, setQuantities } = useOnchainStoreContext();
@@ -46,20 +25,30 @@ export default function QuantityInput({ productId }: QuantityInputReact) {
   }, [currentItemQuantity, productId, setQuantities]);
 
   return (
-    <div className="flex items-center space-x-2">
-      <QuantityInputButton
-        label="Decrease quantity"
-        svg={<MinusSvg />}
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        className="flex h-7 w-7 items-center justify-center border border-vault-gray text-vault-muted transition-colors hover:border-vault-gold/50 hover:text-vault-cream"
         onClick={handleDecrement}
-      />
-      <span className="w-8 text-center font-medium text-sm">
+        aria-label="Decrease quantity"
+      >
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M2 6h8" />
+        </svg>
+      </button>
+      <span className="w-6 text-center font-body text-xs text-vault-cream">
         {currentItemQuantity}
       </span>
-      <QuantityInputButton
-        label="Increase quantity"
-        svg={<PlusSvg />}
+      <button
+        type="button"
+        className="flex h-7 w-7 items-center justify-center border border-vault-gray text-vault-muted transition-colors hover:border-vault-gold/50 hover:text-vault-cream"
         onClick={handleIncrement}
-      />
+        aria-label="Increase quantity"
+      >
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M6 2v8M2 6h8" />
+        </svg>
+      </button>
     </div>
   );
 }

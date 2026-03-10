@@ -1,9 +1,9 @@
 export function Banner() {
   return (
-    <div className="ock-bg-default-reverse ock-text-inverse fixed top-0 left-0 flex h-10 xs:h-11 w-full flex-wrap items-center justify-center sm:h-13">
-      <div className="flex h-full flex-wrap items-center justify-center text-center text-xs sm:text-sm">
-        This is a demo site. These products are not for sale.
-      </div>
+    <div className="fixed top-16 left-0 z-40 flex h-8 w-full items-center justify-center bg-vault-gold">
+      <p className="font-body text-[10px] font-medium tracking-[0.3em] text-vault-black uppercase">
+        Where rare pieces find new keepers — Crypto-native luxury resale
+      </p>
     </div>
   );
 }
